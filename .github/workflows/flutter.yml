@@ -1,0 +1,70 @@
+name: Flutter validation and release
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v[0-9]+.[0-9]+.[0-9]+']
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Analyze and test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check release version
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(awk '$1 == "version:" {print $2; exit}' pubspec.yaml)
+          test "v${version%%+*}" = "$GITHUB_REF_NAME"
+      - uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          flutter-version: '3.50.4'
+      - name: Resolve locked dependencies
+        run: |
+          flutter pub get --enforce-lockfile
+          (cd example && flutter pub get --enforce-lockfile)
+      - name: Analyze and test library
+        run: |
+          flutter analyze --no-pub
+          flutter test --no-pub
+      - name: Analyze and test example
+        working-directory: example
+        run: |
+          flutter analyze --no-pub
+          flutter test --no-pub
+      - name: Install tagged library in a fresh project
+        if: github.ref_type == 'tag'
+        run: |
+          cd "$(mktemp -d)"
+          cat > pubspec.yaml <<EOF
+          name: release_consumer
+          publish_to: none
+          environment:
+            sdk: ^3.13.0
+          dependencies:
+            flutter_auto_notify:
+              git:
+                url: "file://$GITHUB_WORKSPACE"
+                ref: "$GITHUB_REF_NAME"
+          EOF
+          flutter pub get
+
+  release:
+    name: Create GitHub release
+    if: github.ref_type == 'tag'
+    needs: validate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: gh release create "$GITHUB_REF_NAME" --verify-tag --title "$GITHUB_REF_NAME" --generate-notes

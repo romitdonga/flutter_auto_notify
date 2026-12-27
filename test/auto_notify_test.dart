@@ -20,8 +20,6 @@ void main() {
     });
 
     test('Custom values are set correctly', () {
-      mockAnalytics(String event, Map<String, dynamic>? params) {}
-
       const config = AutoNotifyConfig(
         notifyInitialize: 1,
         titlePool: ["Custom Title"],
@@ -106,9 +104,7 @@ void main() {
 
     test('calculateNextNotificationTime respects cooldown', () {
       final now = DateTime.now();
-      final lastFire = now.subtract(
-        const Duration(hours: 12),
-      ); // Less than 1 day ago
+      final lastFire = DateTime(now.year, now.month, now.day, 9);
 
       final nextTime = AutoNotifyUtil.calculateNextNotificationTime(
         hourStart: 9,

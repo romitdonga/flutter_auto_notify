@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_auto_notify/flutter_auto_notify.dart';
 
 /// Example app demonstrating how to use the AutoNotify SDK
@@ -147,5 +147,5 @@ void initializeAutoNotify() async {
 /// Example analytics callback
 void _trackAnalyticsEvent(String eventName, Map<String, dynamic>? params) {
   // Integrate with your analytics system
-  print('Analytics event: $eventName, params: $params');
+  debugPrint('Analytics event: $eventName, params: $params');
 }

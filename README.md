@@ -14,12 +14,21 @@ A reusable Flutter SDK to send one friendly, non-intrusive local notification pe
 
 ## Installation
 
-Add the package to your `pubspec.yaml`:
+Add the Git dependency to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_auto_notify: ^1.0.0
+  flutter_auto_notify:
+    git:
+      url: https://github.com/romitdonga/flutter_auto_notify.git
+      ref: v3.0.0
 ```
+
+Version 3.0.0 requires Flutter 3.47.0 or later and Dart 3.13.0 or later. The release workflow uses Flutter 3.50.4 stable and Dart 3.14.4.
+
+Android apps need `compileSdk` 37 or later, Java 17, a compatible Android Gradle Plugin, and core library desugaring. Follow the [notification plugin setup](https://pub.dev/packages/flutter_local_notifications/versions/23.2.0#-android-setup) for Gradle and manifest requirements, including the receivers for scheduled notifications.
+
+The included iOS apps target iOS 15. The device information plugin requires Xcode 26.1.1 or later.
 
 ## Usage
 
@@ -29,7 +38,7 @@ Initialize the SDK in your `main.dart` file:
 
 ```dart
 import 'package:flutter_auto_notify/auto_notify_sdk.dart';
-import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

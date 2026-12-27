@@ -5,6 +5,7 @@
 *.swp
 .DS_Store
 .atom/
+.antigravitycli/
 .build/
 .buildlog/
 .history
@@ -32,6 +33,12 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 /build/
+**/android/.kotlin/
+**/linux/flutter/ephemeral/
+**/linux/flutter/generated_plugin_registrant.*
+**/linux/flutter/generated_plugins.cmake
+**/macos/Flutter/ephemeral/
+**/macos/Flutter/GeneratedPluginRegistrant.swift
 
 # Symbolication related
 app.*.symbols

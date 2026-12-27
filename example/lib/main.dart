@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_auto_notify/flutter_auto_notify.dart';
 
 import 'notification_test_app.dart';
